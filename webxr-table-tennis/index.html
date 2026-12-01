@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>WebXR Тенис на маса — Meta Quest 3</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="xr-canvas"></canvas>
+
+  <!-- 2D HUD Overlay (видим на десктоп и преди влизане в WebXR) -->
+  <div id="hud">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">WebXR</span>
+        <h1>Тенис на маса (Singleplayer)</h1>
+      </div>
+      <div class="score-pill" aria-live="polite">
+        <span class="player-label">Ти: <strong id="score-player">0</strong></span>
+        <span class="sep">:</span>
+        <span class="ai-label">AI: <strong id="score-ai">0</strong></span>
+        <span class="rally-sep">|</span>
+        <span>Рали: <strong id="rally-count">0</strong> (Макс: <strong id="best-rally">0</strong>)</span>
+      </div>
+    </header>
+
+    <aside class="panel left-panel">
+      <h2>WebXR Диагностика (Quest 3)</h2>
+      <ul class="diag-list">
+        <li><span>Secure Context (HTTPS/localhost):</span> <strong id="diag-secure">—</strong></li>
+        <li><span>WebXR API (<code>navigator.xr</code>):</span> <strong id="diag-xr">—</strong></li>
+        <li><span>Immersive VR (<code>immersive-vr</code>):</span> <strong id="diag-vr">—</strong></li>
+        <li><span>Passthrough MR (<code>immersive-ar</code>):</span> <strong id="diag-ar">—</strong></li>
+        <li><span>Активен режим:</span> <strong id="diag-mode">Desktop 3D</strong></li>
+        <li><span>Контролери / Вход:</span> <strong id="diag-input">Мишка + Клавиатура</strong></li>
+        <li><span>Скорост на топчето:</span> <strong id="diag-speed">0.0 m/s</strong></li>
+      </ul>
+
+      <div class="controls-box">
+        <label for="difficulty-select">Трудност на AI бота:</label>
+        <select id="difficulty-select">
+          <option value="easy">Лесна (Easy)</option>
+          <option value="medium" selected>Средна (Medium)</option>
+          <option value="hard">Трудна (Hard)</option>
+        </select>
+      </div>
+
+      <div class="xr-actions">
+        <button id="btn-enter-vr" class="btn primary" disabled>Влез в VR (Quest 3)</button>
+        <button id="btn-enter-ar" class="btn accent" disabled>Влез в Mixed Reality (Passthrough)</button>
+        <button id="btn-serve" class="btn secondary">Сервис / Ново топче (Space)</button>
+        <button id="btn-reset" class="btn ghost">Нулирай резултата (R)</button>
+      </div>
+    </aside>
+
+    <aside class="panel right-panel">
+      <h2>Управление</h2>
+      <div class="help-section">
+        <h3>На компютър (без очила)</h3>
+        <ul>
+          <li><strong>Движение на мишката</strong> — мести хилката</li>
+          <li><strong>Ляв бутон / Space</strong> — сервис или удар</li>
+          <li><strong>Десен бутон (задържан)</strong> — наклон на хилката (topspin)</li>
+          <li><strong>R</strong> — нулиране на резултата</li>
+        </ul>
+      </div>
+      <div class="help-section">
+        <h3>На Meta Quest 3 (WebXR)</h3>
+        <ul>
+          <li><strong>Десен Touch Plus контролер</strong> — държи хилката + хаптична вибрация при удар</li>
+          <li><strong>Trigger / A</strong> — сервис (пускане на топче)</li>
+          <li><strong>B</strong> — нулиране на резултата</li>
+          <li><strong>VR / MR бутони</strong> — превключване между виртуална зала и реален интериор (Passthrough)</li>
+        </ul>
+      </div>
+      <div id="status-banner" class="status-banner">Натисни Space или кликни за сервис!</div>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
